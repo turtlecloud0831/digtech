@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>零一檔案：數位方舟修復計畫｜14 磁區總控台</title>
+  <link rel="stylesheet" href="./css/ark-theme.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="ark-topbar">
+    <div class="ark-brand">
+      <div class="ark-brand-badge">01</div>
+      <div>
+        <span>零一檔案：數位方舟修復計畫</span>
+        <span class="ark-brand-sub">PROJECT 01 · DIGITAL ARK HUB (14 SECTORS)</span>
+      </div>
+    </div>
+    <div class="ark-controls">
+      <button id="btn-toggle-sound" class="btn btn-sm btn-toggle" type="button">音效：開</button>
+      <button id="btn-toggle-voice" class="btn btn-sm btn-toggle" type="button">語音旁白：關</button>
+    </div>
+  </header>
+
+  <main class="ark-container">
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">SYSTEM STATUS · 2049</div>
+          <h1 class="panel-title" style="font-size:1.55rem;">方舟總控台：14 個核心磁區修復任務</h1>
+        </div>
+        <div id="hub-progress-badge" class="badge badge-cyan">已修復 0 / 14 磁區</div>
+      </div>
+
+      <div class="story-log">
+        <div class="story-log-speaker">[ARK-OS 廣播]</div>
+        特勤員您好！人類文明知識庫「數位方舟」遭遇未知腐蝕事件，共 <strong>14 個核心磁區</strong>（對應 14 份單元投影片）遭到鎖定。
+        目前 <strong>Sector 01〈數位科技基本概念〉</strong> 已開啟修復通道，請先登錄特勤員資訊後進入第 1 關；未來每匯入一份新投影片，總控台便會解鎖下一個磁區！
+      </div>
+
+      <div style="margin:14px 0;">
+        <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--text-muted);margin-bottom:6px;">
+          <span>方舟整體修復進度</span>
+          <span id="hub-progress-pct" class="mono">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="hub-progress-fill" class="progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <h3>特勤員登錄（會自動保存於此裝置，並印在通關憑證上）</h3>
+        <div class="inline-row">
+          <input id="p-group" type="text" placeholder="班級 / 組別（例：資一甲-第3組）" style="flex:1;min-width:170px;" />
+          <input id="p-seat" type="text" placeholder="座號（例：12）" style="width:120px;" />
+          <input id="p-name" type="text" placeholder="姓名（例：王小明）" style="flex:1;min-width:150px;" />
+          <button id="btn-save-player" class="btn btn-primary" type="button">保存資訊</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">SECTOR DIRECTORY</div>
+          <h2 class="panel-title">選擇磁區關卡</h2>
+        </div>
+        <div class="inline-row" style="margin-top:0;">
+          <button id="btn-export-hub" class="btn btn-sm btn-amber" type="button">複製總進度回報</button>
+          <button id="btn-reset-all" class="btn btn-sm btn-danger" type="button">重置本機存檔</button>
+        </div>
+      </div>
+
+      <div id="sector-grid" class="sector-grid"></div>
+    </section>
+
+    <footer class="footer-note">
+      零一檔案：數位方舟修復計畫 ｜ 支援 Vercel 靜態部署・全進度自動存於瀏覽器 localStorage
+    </footer>
+  </main>
+
+  <div id="ark-toast" class="toast"></div>
+
+  <script src="./js/levels-config.js"></script>
+  <script src="./js/ark-core.js"></script>
+  <script>
+    (function () {
+      ArkCore.bindGlobalToggles();
+
+      const pGroup = document.getElementById("p-group");
+      const pSeat = document.getElementById("p-seat");
+      const pName = document.getElementById("p-name");
+      const saveBtn = document.getElementById("btn-save-player");
+      const grid = document.getElementById("sector-grid");
+      const badge = document.getElementById("hub-progress-badge");
+      const pctEl = document.getElementById("hub-progress-pct");
+      const fillEl = document.getElementById("hub-progress-fill");
+      const exportBtn = document.getElementById("btn-export-hub");
+      const resetBtn = document.getElementById("btn-reset-all");
+
+      const savedPlayer = ArkCore.getPlayer();
+      if (pGroup) pGroup.value = savedPlayer.classGroup || "";
+      if (pSeat) pSeat.value = savedPlayer.seat || "";
+      if (pName) pName.value = savedPlayer.name || "";
+
+      if (saveBtn) {
+        saveBtn.addEventListener("click", () => {
+          ArkCore.setPlayer({
+            classGroup: pGroup.value,
+            seat: pSeat.value,
+            name: pName.value
+          });
+          ArkCore.sfx.ok();
+          ArkCore.showToast("特勤員資料已更新！");
+        });
+      }
+
+      function renderHub() {
+        const levels = window.ARK_LEVELS || [];
+        const progress = ArkCore.getAllProgress();
+        let completedCount = 0;
+
+        grid.innerHTML = "";
+        levels.forEach((lv) => {
+          const st = progress[String(lv.id)];
+          const isDone = Boolean(st && st.completed);
+          if (isDone) completedCount++;
+
+          const card = document.createElement("div");
+          card.className = "sector-card " + (isDone ? "completed" : lv.unlocked ? "available" : "locked");
+
+          let statusBadge = '<span class="badge badge-muted">未解鎖</span>';
+          if (isDone) {
+            statusBadge = `<span class="badge badge-emerald">已修復 ✓</span>`;
+          } else if (lv.unlocked && st && st.started) {
+            statusBadge = `<span class="badge badge-amber">修復中</span>`;
+          } else if (lv.unlocked) {
+            statusBadge = `<span class="badge badge-cyan">可進入</span>`;
+          }
+
+          const topicsHtml = (lv.topics || []).slice(0, 4).map((t) => `<li>${t}</li>`).join("");
+          let actionHtml = "";
+          if (lv.unlocked) {
+            const btnText = isDone ? "再次進入 / 查看憑證" : (st && st.started ? "繼續修復任務" : "進入磁區解謎");
+            actionHtml = `<a class="btn btn-primary btn-sm" style="width:100%;text-decoration:none;" href="${lv.url}">${btnText}</a>`;
+          } else {
+            actionHtml = `<button class="btn btn-sm" style="width:100%;" disabled type="button">等待投影片匯入</button>`;
+          }
+
+          let metaLine = "";
+          if (isDone) {
+            metaLine = `<div style="font-size:0.76rem;color:#a7f3d0;font-family:var(--font-mono);">耗時 ${ArkCore.formatDuration(st.elapsedSec)} ｜ 驗證碼 ${st.verifyCode || "—"}</div>`;
+          } else if (lv.unlocked) {
+            metaLine = `<div style="font-size:0.76rem;color:var(--text-dim);">預估時間：${lv.estMinutes}</div>`;
+          }
+
+          card.innerHTML = `
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span class="sector-num">${lv.sector} · ${lv.code}</span>
+                ${statusBadge}
+              </div>
+              <div class="sector-title">${lv.title}</div>
+              <p class="sector-desc">${lv.subtitle}</p>
+              <ul style="margin:8px 0 0;padding-left:18px;font-size:0.78rem;color:var(--text-muted);">${topicsHtml}</ul>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+              ${metaLine}
+              ${actionHtml}
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        const total = levels.length || 14;
+        const pct = Math.round((completedCount / total) * 100);
+        badge.textContent = `已修復 ${completedCount} / ${total} 磁區`;
+        pctEl.textContent = `${pct}%`;
+        fillEl.style.width = `${pct}%`;
+      }
+
+      if (exportBtn) {
+        exportBtn.addEventListener("click", () => {
+          const pl = ArkCore.getPlayer();
+          const prog = ArkCore.getAllProgress();
+          const lines = [
+            "【數位方舟修復計畫 - 總進度回報】",
+            `組別/班級：${pl.classGroup || "未填寫"}`,
+            `座號：${pl.seat || "未填寫"}　姓名：${pl.name || "未填寫"}`,
+            "---"
+          ];
+          (window.ARK_LEVELS || []).forEach((lv) => {
+            const st = prog[String(lv.id)];
+            if (st && st.completed) {
+              lines.push(`${lv.code} ${lv.title}：已通關 | 耗時 ${ArkCore.formatDuration(st.elapsedSec)} | 錯誤 ${st.errors || 0} | 提示 ${st.hintsUsed || 0} | 碼 ${st.verifyCode}`);
+            } else if (lv.unlocked) {
+              lines.push(`${lv.code} ${lv.title}：未完成`);
+            }
+          });
+          const text = lines.join("\n");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              ArkCore.sfx.ok();
+              ArkCore.showToast("已複製總進度回報文字！");
+            }).catch(() => {
+              window.prompt("請手動複製以下文字：", text);
+            });
+          } else {
+            window.prompt("請手動複製以下文字：", text);
+          }
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          if (window.confirm("確定要清除本機所有 14 磁區的修復紀錄嗎？此動作無法復原。")) {
+            localStorage.removeItem("digital_ark_progress_v1");
+            ArkCore.sfx.click();
+            renderHub();
+            ArkCore.showToast("已重置本機存檔");
+          }
+        });
+      }
+
+      renderHub();
+    })();
+  </script>
+</body>
+</html>

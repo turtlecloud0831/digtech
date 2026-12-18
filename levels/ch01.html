@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sector 01：數位科技基本概念｜零一檔案實境解謎</title>
+  <link rel="stylesheet" href="../css/ark-theme.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="ark-topbar">
+    <div class="ark-brand">
+      <a href="../index.html" class="btn btn-sm" style="text-decoration:none;">← 總控台</a>
+      <div class="ark-brand-badge">01</div>
+      <div>
+        <span>Sector 01：覺醒磁區（數位科技基本概念）</span>
+        <span class="ark-brand-sub" id="agent-banner">特勤員：未登錄 ｜ 錯誤 0 ｜ 提示 0</span>
+      </div>
+    </div>
+    <div class="ark-controls">
+      <span class="badge badge-cyan mono" id="timer-display">00:00</span>
+      <button id="btn-toggle-sound" class="btn btn-sm btn-toggle" type="button">音效：開</button>
+      <button id="btn-toggle-voice" class="btn btn-sm btn-toggle" type="button">語音旁白：關</button>
+    </div>
+  </header>
+
+  <main class="ark-container">
+    <!-- 任務狀態與密鑰碎片槽 -->
+    <section class="panel" style="padding:16px 20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div class="panel-kicker">SECTOR 01 · CHAPTER 1</div>
+          <div style="font-size:1.08rem;font-weight:700;">修復 4 大子磁區蒐集金鑰碎片，重啟方舟第一核心</div>
+        </div>
+        <div class="shard-rack">
+          <div class="shard-slot" id="shard-1"><span class="s-idx">1-1</span><span class="s-val">?</span></div>
+          <div class="shard-slot" id="shard-2"><span class="s-idx">1-2</span><span class="s-val">?</span></div>
+          <div class="shard-slot" id="shard-3"><span class="s-idx">1-3</span><span class="s-val">?</span></div>
+          <div class="shard-slot" id="shard-4"><span class="s-idx">1-4</span><span class="s-val">?</span></div>
+        </div>
+      </div>
+      <div class="progress-track" style="margin-top:12px;">
+        <div id="ch01-progress-fill" class="progress-fill" style="width:0%;"></div>
+      </div>
+    </section>
+
+    <!-- 節點頁籤 -->
+    <nav class="stage-nav" aria-label="關卡節點">
+      <button class="stage-tab active" data-stage="1" type="button">
+        <span class="tab-num"><span>NODE 01</span><span id="tab-st-1">進行中</span></span>
+        <span class="tab-label">1-1 資料淨化室</span>
+      </button>
+      <button class="stage-tab" data-stage="2" type="button">
+        <span class="tab-num"><span>NODE 02</span><span id="tab-st-2">待修復</span></span>
+        <span class="tab-label">1-2 基底鎖庫</span>
+      </button>
+      <button class="stage-tab" data-stage="3" type="button">
+        <span class="tab-num"><span>NODE 03</span><span id="tab-st-3">待修復</span></span>
+        <span class="tab-label">1-3 感官譯碼室</span>
+      </button>
+      <button class="stage-tab" data-stage="4" type="button">
+        <span class="tab-num"><span>NODE 04</span><span id="tab-st-4">待修復</span></span>
+        <span class="tab-label">1-4 時空博物館</span>
+      </button>
+      <button class="stage-tab" data-stage="5" type="button">
+        <span class="tab-num"><span>FINAL</span><span id="tab-st-5">鎖定</span></span>
+        <span class="tab-label">方舟啟動台</span>
+      </button>
+    </nav>
+
+    <!-- ================= NODE 1: 1-1 ================= -->
+    <section id="stage-1" class="stage-pane active panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">NODE 01 · 1-1 資料、資訊與知識／處理方式／儲存單位</div>
+          <h2 class="panel-title">資料淨化室：封鎖異常與流量分類</h2>
+        </div>
+        <button class="btn btn-sm btn-amber" data-hint-btn="1" type="button">解鎖提示</button>
+      </div>
+
+      <div class="story-log">
+        <div class="story-log-speaker">[檔案記錄 #101]</div>
+        方舟感測器傳來尖銳警報！資料科學流程圖碎裂、運動會紀錄遭「GIGO」污染，4 台終端機模式銘牌脫落，硬碟標籤也混入了假容量數據。完成以下 4 項修復即可取得<strong>第 1 枚密鑰碎片</strong>！
+        <button class="btn btn-sm" style="margin-left:8px;padding:3px 8px;font-size:0.76rem;" data-speak="歡迎來到資料淨化室。請依序修復資料科學流程圖、清理異常紀錄、分類四種資料處理方式，並揪出錯誤的硬碟容量標籤。" type="button">🔊 朗讀</button>
+      </div>
+      <div id="hint-1" class="hint-box"></div>
+
+      <!-- 1A: DIKW 流程排序 -->
+      <div id="card-1a" class="sub-card">
+        <h3>任務 1A：重建「資料科學 (Data Science)」演進鏈 <span id="st-1a" class="badge badge-muted">未完成</span></h3>
+        <p style="margin:0 0 8px;font-size:0.88rem;color:var(--text-muted);">請依投影片流程，<strong>由先到後依序點擊</strong> 8 個節點（點上方槽位可退回重排）：</p>
+        <div id="dikw-slots" class="slot-grid"></div>
+        <div id="dikw-pool" class="chip-pool" style="margin-top:12px;"></div>
+        <div class="inline-row">
+          <button id="btn-check-1a" class="btn btn-primary btn-sm" type="button">驗證流程鏈</button>
+          <button id="btn-reset-1a" class="btn btn-sm" type="button">清空重排</button>
+        </div>
+        <div id="fb-1a" class="feedback"></div>
+      </div>
+
+      <!-- 1B: GIGO 資料清理 -->
+      <div id="card-1b" class="sub-card">
+        <h3>任務 1B：修復 GIGO 污染日誌（資料處理 3 大手法） <span id="st-1b" class="badge badge-muted">未完成</span></h3>
+        <p style="margin:0 0 8px;font-size:0.88rem;color:var(--text-muted);">為避免「垃圾進、垃圾出（GIGO）」，請為以下 3 筆運動會原始數據指定正確處理手法：</p>
+        <table class="ark-table">
+          <thead>
+            <tr><th>原始異常紀錄</th><th>狀況說明</th><th>處理手法</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>選手 #04 跳遠成績：<span class="code-pill">NULL</span></td>
+              <td>缺值</td>
+              <td>
+                <select id="gigo-1">
+                  <option value="">請選擇…</option>
+                  <option value="fill">補值</option>
+                  <option value="del">刪值</option>
+                  <option value="conv">轉換</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>選手 #09 百米成績：<span class="code-pill">-99.9 秒</span></td>
+              <td>資料異常／明顯錯誤</td>
+              <td>
+                <select id="gigo-2">
+                  <option value="">請選擇…</option>
+                  <option value="fill">補值</option>
+                  <option value="del">刪值</option>
+                  <option value="conv">轉換</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>性別欄位：<span class="code-pill">男 / 女 → 1 / 0</span></td>
+              <td>格式標準化編碼</td>
+              <td>
+                <select id="gigo-3">
+                  <option value="">請選擇…</option>
+                  <option value="fill">補值</option>
+                  <option value="del">刪值</option>
+                  <option value="conv">轉換</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <button id="btn-check-1b" class="btn btn-primary btn-sm" type="button">執行清理</button>
+        <div id="fb-1b" class="feedback"></div>
+      </div>
+
+      <!-- 1C: 資料處理方式 -->
+      <div id="card-1c" class="sub-card">
+        <h3>任務 1C：辨識 4 台終端機的資料處理模式 <span id="st-1c" class="badge badge-muted">未完成</span></h3>
+        <div style="display:grid;gap:10px;margin-top:8px;">
+          <div class="trend-row" style="flex-wrap:wrap;">
+            <span>① 便利商店處理機臺：輸入身分證字號並立即列印領取單領振興券</span>
+            <select id="proc-1">
+              <option value="">請選擇…</option>
+              <option value="batch">批次處理</option>
+              <option value="int_rt">交談式處理 + 即時處理</option>
+              <option value="offline">離線處理</option>
+              <option value="dist">分散式處理</option>
+            </select>
+          </div>
+          <div class="trend-row" style="flex-wrap:wrap;">
+            <span>② 公司每月核算員工薪資、電腦閱卷、信用卡帳單處理</span>
+            <select id="proc-2">
+              <option value="">請選擇…</option>
+              <option value="batch">批次處理</option>
+              <option value="int_rt">交談式處理 + 即時處理</option>
+              <option value="timeshare">分時處理</option>
+              <option value="parallel">平行計算</option>
+            </select>
+          </div>
+          <div class="trend-row" style="flex-wrap:wrap;">
+            <span>③ 自動櫃員機（ATM）提款作業</span>
+            <select id="proc-3">
+              <option value="">請選擇…</option>
+              <option value="batch">批次處理</option>
+              <option value="atm">即時 + 連線 + 交談式處理</option>
+              <option value="offline">離線 + 集中式處理</option>
+              <option value="parallel">平行計算</option>
+            </select>
+          </div>
+          <div class="trend-row" style="flex-wrap:wrap;">
+            <span>④ 瞬間搶票大流量，由分散各地的數百台以上伺服器協同處理</span>
+            <select id="proc-4">
+              <option value="">請選擇…</option>
+              <option value="batch">批次處理</option>
+              <option value="offline">離線處理</option>
+              <option value="central">單機集中式處理</option>
+              <option value="dist">分散式處理</option>
+            </select>
+          </div>
+        </div>
+        <button id="btn-check-1c" class="btn btn-primary btn-sm" style="margin-top:10px;" type="button">掛上模式銘牌</button>
+        <div id="fb-1c" class="feedback"></div>
+      </div>
+
+      <!-- 1D: 儲存單位警報 -->
+      <div id="card-1d" class="sub-card">
+        <h3>任務 1D：硬碟容量與單位轉換警報 <span id="st-1d" class="badge badge-muted">未完成</span></h3>
+        <p style="margin:0 0 6px;font-size:0.88rem;color:var(--text-muted);">1) 小華買了一顆 <strong>250GB</strong> 硬碟，以下哪一張容量表示標籤<strong>有誤</strong>？</p>
+        <div class="opt-grid" id="cap-fake-opts">
+          <button class="opt-btn" data-val="A" type="button"><strong>(A) 250 × 2<sup>20</sup> KB</strong></button>
+          <button class="opt-btn" data-val="B" type="button"><strong>(B) 250 × 2<sup>10</sup> MB</strong></button>
+          <button class="opt-btn" data-val="C" type="button"><strong>(C) 250 × 2<sup>30</sup> Bytes</strong></button>
+          <button class="opt-btn" data-val="D" type="button"><strong>(D) 250 × 2<sup>40</sup> bits</strong></button>
+        </div>
+
+        <div class="inline-row" style="margin-top:14px;">
+          <label style="font-size:0.9rem;">2) 32GB 記憶卡大約可存幾張 5MB 照片？</label>
+          <select id="cap-photos">
+            <option value="">請選擇…</option>
+            <option value="650">約 650 張</option>
+            <option value="3200">約 3,200 張</option>
+            <option value="6500">約 6,500 張</option>
+            <option value="32000">約 32,000 張</option>
+          </select>
+        </div>
+
+        <div class="inline-row">
+          <label style="font-size:0.9rem;">3) 1 TB 約等於 <span class="code-pill">2<sup>?</sup></span> 倍的 KB，請填入指數：</label>
+          <input id="cap-tb-kb" type="number" placeholder="例：10" style="width:110px;" />
+        </div>
+
+        <button id="btn-check-1d" class="btn btn-primary btn-sm" style="margin-top:12px;" type="button">驗證儲存報告</button>
+        <div id="fb-1d" class="feedback"></div>
+      </div>
+
+      <div style="text-align:right;margin-top:14px;">
+        <button class="btn btn-success" data-goto-stage="2" type="button">前往 NODE 02：基底鎖庫 →</button>
+      </div>
+    </section>
+
+    <!-- ================= NODE 2: 1-2 ================= -->
+    <section id="stage-2" class="stage-pane panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">NODE 02 · 1-2 數字系統</div>
+          <h2 class="panel-title">基底鎖庫：進位破譯器</h2>
+        </div>
+        <button class="btn btn-sm btn-amber" data-hint-btn="2" type="button">解鎖提示</button>
+      </div>
+
+      <div class="story-log">
+        <div class="story-log-speaker">[檔案記錄 #204]</div>
+        備份磁碟庫的門鎖使用了 2、4、8、10、16 進位混合編碼，而且滲入了 1 張<strong>不可能存在的假進位門卡</strong>。請先使用下方的對照檔案卡與位元分組器解開 4 道鎖扣！
+        <button class="btn btn-sm" style="margin-left:8px;padding:3px 8px;font-size:0.76rem;" data-speak="基底鎖庫遭到進位混編封鎖。請揪出錯誤的進位門卡，並完成二、八、十、十六進位互換。" type="button">🔊 朗讀</button>
+      </div>
+      <div id="hint-2" class="hint-box"></div>
+
+      <!-- 輔助參考卡 + 互動分組器 -->
+      <details class="ref-drawer">
+        <summary>📂 展開「0～15 進位對照表檔案卡」與「2進位 1:3 / 1:4 輔助分組器」</summary>
+        <div style="overflow-x:auto;margin-top:8px;">
+          <table class="ark-table mono" id="base-ref-table">
+            <thead>
+              <tr><th>10 進位</th><th>2 進位</th><th>8 進位</th><th>16 進位</th><th>10 進位</th><th>2 進位</th><th>8 進位</th><th>16 進位</th></tr>
+            </thead>
+            <tbody id="base-ref-body"></tbody>
+          </table>
+        </div>
+        <div class="sub-card" style="margin-top:10px;">
+          <div style="font-size:0.86rem;color:var(--text-muted);">互動草稿機：輸入二進位數字（可含小數點），自動依小數點向左／向右補 0 分組！</div>
+          <div class="inline-row">
+            <input id="helper-bin-in" type="text" class="mono" value="10010111.11" placeholder="例：10010111.11" style="flex:1;min-width:160px;" />
+            <button id="btn-group-3" class="btn btn-sm" type="button">3 位一組（→8進位）</button>
+            <button id="btn-group-4" class="btn btn-sm" type="button">4 位一組（→16進位）</button>
+          </div>
+          <div id="helper-bin-out" class="bit-group-row"></div>
+        </div>
+      </details>
+
+      <!-- 2A: 找出違法進位 -->
+      <div id="card-2a" class="sub-card">
+        <h3>任務 2A：揪出不可能存在的「偽造進位門卡」 <span id="st-2a" class="badge badge-muted">未完成</span></h3>
+        <p style="margin:0 0 6px;font-size:0.88rem;color:var(--text-muted);">n 進制只能使用 <span class="code-pill">0 ~ n-1</span> 的數字符號，請點擊唯一表示<strong>有誤</strong>的門卡：</p>
+        <div class="opt-grid" id="bad-base-opts">
+          <button class="opt-btn mono" data-val="A" type="button"><strong>(101101)<sub>2</sub></strong></button>
+          <button class="opt-btn mono" data-val="B" type="button"><strong>(12A0)<sub>16</sub></strong></button>
+          <button class="opt-btn mono" data-val="C" type="button"><strong>(2410)<sub>4</sub></strong></button>
+          <button class="opt-btn mono" data-val="D" type="button"><strong>(2175)<sub>8</sub></strong></button>
+        </div>
+        <button id="btn-check-2a" class="btn btn-primary btn-sm" style="margin-top:10px;" type="button">沒收假門卡</button>
+        <div id="fb-2a" class="feedback"></div>
+      </div>
+
+      <!-- 2B: 混合進位總和 -->
+      <div id="card-2b" class="sub-card">
+        <h3>任務 2B：混合進位密文總和 <span id="st-2b" class="badge badge-muted">未完成</span></h3>
+        <p style="margin:0 0 8px;font-size:0.94rem;">
+          計算下列總和的 <strong>10 進位數值</strong>：<br />
+          <span class="code-pill" style="font-size:1.02rem;display:inline-block;margin-top:6px;">01001110<sub>(2)</sub> + 113<sub>(10)</sub> + 132<sub>(8)</sub> + 19<sub>(16)</sub> = ?<sub>(10)</sub></span>
+        </p>
+        <div class="inline-row">
+          <input id="base-sum-in" type="number" class="mono" placeholder="輸入十進位整數" style="width:170px;" />
+          <button id="btn-check-2b" class="btn btn-primary btn-sm" type="button">解鎖第一環</button>
+        </div>
+        <div id="fb-2b" class="feedback"></div>
+      </div>
+
+      <!-- 2C: 10 轉 16 -->
+      <div id="card-2c" class="sub-card">
+        <h3>任務 2C：10 進位轉換 16 進位門鎖碼 <span id="st-2c" class="badge badge-muted">未完成</span></h3>
+        <p style="margin:0 0 8px;font-size:0.94rem;">
+          請將十進位數字 <span class="code-pill">2010<sub>(10)</sub></span> 轉換為 <strong>16 進位</strong>（英文字母請大寫，如 <span class="mono">07DA</span>）：
+        </p>
+        <div class="inline-row">
+          <input id="base-hex-in" type="text" class="mono" placeholder="例如：07AB" style="width:170px;text-transform:uppercase;" />
+          <button id="btn-check-2c" class="btn btn-primary btn-sm" type="button">解鎖第二環</button>
+        </div>
+        <div id="fb-2c" class="feedback"></div>
+      </div>
+
+      <!-- 2D: 2 小數轉 8 -->
+      <div id="card-2d" class="sub-card">
+        <h3>任務 2D：二進位小數 → 八進位轉盤 <span id="st-2d" class="badge badge-muted">未完成</span></h3>
+        <p style="margin:0 0 8px;font-size:0.94rem;">
+          將 <span class="code-pill">(10010111.11)<sub>2</sub></span> 轉換為 <strong>8 進位</strong>（提示：小數點向右不足位要補 0！）：
+        </p>
+        <div class="inline-row">
+          <input id="base-oct-in" type="text" class="mono" placeholder="例如：123.4" style="width:170px;" />
+          <button id="btn-check-2d" class="btn btn-primary btn-sm" type="button">開啟基底鎖庫</button>
+        </div>
+        <div id="fb-2d" class="feedback"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:14px;flex-wrap:wrap;gap:8px;">
+        <button class="btn" data-goto-stage="1" type="button">← 返回 NODE 01</button>
+        <button class="btn btn-success" data-goto-stage="3" type="button">前往 NODE 03：感官譯碼室 →</button>
+      </div>
+    </section>
+
+    <!-- ================= NODE 3: 1-3 ================= -->
+    <section id="stage-3" class="stage-pane panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">NODE 03 · 1-3 數位化的原理（文字／影像／聲音）</div>
+          <h2 class="panel-title">感官譯碼實驗室：字元・像素・聲波</h2>
+        </div>
+        <button class="btn btn-sm btn-amber" data-hint-btn="3" type="button">解鎖提示</button>
+      </div>
+
+      <div class="story-log">
+        <div class="story-log-speaker">[檔案記錄 #307]</div>
+        方舟的文字檔案、圖像顯微室與錄音母帶全數失序！請親手使用 <strong>SVG 像素放大鏡</strong>與<strong>聲波取樣示波器</strong>（可點擊試聽真實失真對比！），修復 3 大感官模組！
+        <button class="btn btn-sm" style="margin-left:8px;padding:3px 8px;font-size:0.76rem;" data-speak="感官譯碼實驗室包含文字編碼、影像點陣與向量放大對比，以及聲音數位化取樣示波器。試著調整滑桿並按下試聽按鈕吧！" type="button">🔊 朗讀</button>
+      </div>
+      <div id="hint-3" class="hint-box"></div>
+
+      <!-- 3A: 文字編碼 -->
+      <div id="card-3a" class="sub-card">
+        <h3>任務 3A：ASCII 與繁中編碼殘碼譯讀 <span id="st-3a" class="badge badge-muted">未完成</span></h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:8px 0;">
+          <table class="ark-table mono" style="margin:0;">
+            <thead><tr><th>字元</th><th>ASCII 2進位</th><th>10進位</th><th>16進位</th></tr></thead>
+            <tbody>
+              <tr><td>空白</td><td>00100000</td><td>32</td><td>20</td></tr>
+              <tr><td>0</td><td>00110000</td><td>48</td><td>30</td></tr>
+              <tr><td>A</td><td>01000001</td><td>65</td><td>41</td></tr>
+              <tr><td>a</td><td>01100001</td><td>97</td><td>61</td></tr>
+            </tbody>
+          </table>
+          <table class="ark-table mono" style="margin:0;">
+            <thead><tr><th colspan="5">檔案殘頁：中文「台」的 16 進位編碼</th></tr><tr><th>Big5</th><th>Unicode</th><th>UTF-8</th><th>UTF-16</th><th>UTF-32</th></tr></thead>
+            <tbody>
+              <tr><td>A578</td><td style="color:var(--accent-amber);font-weight:700;">53F0</td><td>E58FB0</td><td>FFFEF053</td><td>FFFE0000F0530000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-dim);margin:6px 0;">※ 記住「台」的 Unicode 編碼，最後啟動台會用到它！</p>
+
+        <div class="inline-row" style="margin-top:10px;">
+          <label style="font-size:0.9rem;">1) 將 3 組 ASCII 16 進位殘碼 <span class="code-pill">41</span> <span class="code-pill">5A</span> <span class="code-pill">38</span> 譯回 3 個字元（大寫無空白）：</label>
+          <input id="enc-ascii-in" type="text" class="mono" placeholder="3 個字元" style="width:120px;text-transform:uppercase;" />
+        </div>
+
+        <div style="margin-top:12px;">
+          <div style="font-size:0.9rem;margin-bottom:6px;">2) 外星物種「α 族」共有以下 12 種文字符號，等長二進位編碼<strong>最少需要幾個 bit</strong>？</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;padding:10px;background:#030b14;border:1px solid rgba(56,189,248,0.22);border-radius:8px;font-size:1.35rem;justify-content:center;letter-spacing:0.12em;">
+            <span>⊙</span><span>◇</span><span>✡</span><span>⚑</span><span>⌖</span><span>▣</span><span>□</span><span>✳</span><span>⌃</span><span>⌘</span><span>▷</span><span>←</span>
+          </div>
+          <div class="inline-row">
+            <select id="enc-alpha-bits">
+              <option value="">請選擇最少位元數…</option>
+              <option value="2">2 bits</option>
+              <option value="3">3 bits</option>
+              <option value="4">4 bits</option>
+              <option value="5">5 bits</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="inline-row">
+          <label style="font-size:0.9rem;">3) 國內（臺灣）盛行、以 2 Bytes 表示一個繁體中文字的編碼為：</label>
+          <select id="enc-tw-name">
+            <option value="">請選擇…</option>
+            <option value="ASCII">ASCII</option>
+            <option value="EBCDIC">EBCDIC</option>
+            <option value="GB">GB 碼</option>
+            <option value="Big5">Big5（大五碼）</option>
+          </select>
+        </div>
+
+        <button id="btn-check-3a" class="btn btn-primary btn-sm" style="margin-top:12px;" type="button">驗證文字譯碼</button>
+        <div id="fb-3a" class="feedback"></div>
+      </div>
+
+      <!-- 3B: 影像放大鏡與色彩位元 -->
+      <div id="card-3b" class="sub-card">
+        <h3>任務 3B：SVG 像素放大鏡與色彩位元校準 <span id="st-3b" class="badge badge-muted">未完成</span></h3>
+        <div class="inline-row" style="margin-top:0;">
+          <span style="font-size:0.86rem;color:var(--text-muted);">切換顯微倍率：</span>
+          <button class="btn btn-sm btn-toggle active" data-zoom="1" type="button">1× 原始</button>
+          <button class="btn btn-sm btn-toggle" data-zoom="2.4" type="button">4× 放大</button>
+          <button class="btn btn-sm btn-toggle" data-zoom="4.2" type="button">8× 顯微</button>
+        </div>
+        <div class="visual-split">
+          <div class="lab-frame">
+            <div style="font-size:0.82rem;color:var(--accent-blue);margin-bottom:6px;">樣本甲（由 Pixel 網格組成）</div>
+            <div style="height:120px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#071625;border-radius:6px;">
+              <svg id="svg-bitmap" viewBox="0 0 8 8" width="90" height="90" style="shape-rendering:crispEdges;transition:transform 0.25s ease;">
+                <rect x="3" y="1" width="2" height="1" fill="#22d3ee"/>
+                <rect x="2" y="2" width="1" height="1" fill="#22d3ee"/><rect x="5" y="2" width="1" height="1" fill="#22d3ee"/>
+                <rect x="1" y="3" width="1" height="4" fill="#22d3ee"/><rect x="6" y="3" width="1" height="4" fill="#22d3ee"/>
+                <rect x="2" y="4" width="4" height="1" fill="#38bdf8"/>
+                              </svg>
+            </div>
+          </div>
+          <div class="lab-frame">
+            <div style="font-size:0.82rem;color:var(--accent-emerald);margin-bottom:6px;">樣本乙（以數學公式/路徑繪製）</div>
+            <div style="height:120px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#071625;border-radius:6px;">
+              <svg id="svg-vector" viewBox="0 0 100 100" width="90" height="90" style="transition:transform 0.25s ease;">
+                <path d="M50 14 L82 86 L68 86 L60 66 L40 66 L32 86 L18 86 Z M50 32 L43 54 L57 54 Z" fill="#34d399" fill-rule="evenodd"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-card" style="margin-top:8px;padding:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <label for="color-bit-slider" style="font-size:0.88rem;">色彩位元模擬滑桿：<strong id="color-bit-label" class="mono" style="color:var(--accent-amber);">1 bit（2 色：黑白）</strong></label>
+            <input id="color-bit-slider" type="range" min="0" max="3" step="1" value="0" style="width:200px;" />
+          </div>
+          <div id="color-swatch-bar" style="height:26px;border-radius:6px;margin-top:8px;border:1px solid rgba(255,255,255,0.2);"></div>
+        </div>
+
+        <div class="inline-row">
+          <label style="font-size:0.9rem;">1) 由像素 (Pixel) 組成、放大易出現鋸齒的是：</label>
+          <select id="img-type-in">
+            <option value="">請選擇…</option>
+            <option value="bitmap">點陣圖（Bitmap）</option>
+            <option value="vector">向量圖（Vector）</option>
+          </select>
+        </div>
+        <div class="inline-row">
+          <label style="font-size:0.9rem;">2) 呈現 256 種灰階，每個像素需幾個 bit？</label>
+          <select id="img-gray-bits">
+            <option value="">請選擇…</option>
+            <option value="1">1 bit</option>
+            <option value="4">4 bits</option>
+            <option value="8">8 bits</option>
+            <option value="24">24 bits</option>
+          </select>
+        </div>
+        <div class="inline-row">
+          <label style="font-size:0.9rem;">3) RGB 全彩（24 bits）可表現幾種顏色？</label>
+          <select id="img-full-colors">
+            <option value="">請選擇…</option>
+            <option value="256">256 種</option>
+            <option value="65536">65,536 種</option>
+            <option value="16777216">16,777,216（約 1,677 萬色）</option>
+          </select>
+        </div>
+        <button id="btn-check-3b" class="btn btn-primary btn-sm" style="margin-top:12px;" type="button">驗證影像參數</button>
+        <div id="fb-3b" class="feedback"></div>
+      </div>
+
+      <!-- 3C: 聲波示波器與 CD 計算 -->
+      <div id="card-3c" class="sub-card">
+        <h3>任務 3C：聲波取樣示波器與音樂 CD 容量計算 <span id="st-3c" class="badge badge-muted">未完成</span></h3>
+        <div class="lab-frame">
+          <div style="font-size:0.82rem;color:var(--text-muted);">
+            <span style="color:#fb7185;">● 紅線：原始類比聲波</span>　
+            <span style="color:#22d3ee;">● 青藍階梯：取樣與量化後的數位訊號</span>
+          </div>
+          <canvas id="audio-scope" class="scope-canvas" width="680" height="170"></canvas>
+          <div class="inline-row" style="justify-content:center;">
+            <label style="font-size:0.84rem;">取樣頻率：<strong id="rate-label" class="mono">8 kHz</strong>
+              <input id="rate-slider" type="range" min="0" max="3" step="1" value="1" style="vertical-align:middle;width:120px;" />
+            </label>
+            <label style="font-size:0.84rem;">取樣大小：<strong id="depth-label" class="mono">4 bits</strong>
+              <input id="depth-slider" type="range" min="0" max="2" step="1" value="0" style="vertical-align:middle;width:110px;" />
+            </label>
+            <button id="btn-play-sample" class="btn btn-sm btn-amber" type="button">▶ 試聽目前音質</button>
+          </div>
+        </div>
+
+        <div class="inline-row" style="margin-top:10px;">
+          <label style="font-size:0.9rem;">1) 若將取樣頻率設為音樂 CD 標準 44100 Hz，代表：</label>
+          <select id="aud-hz-meaning">
+            <option value="">請選擇…</option>
+            <option value="range">聲音頻率範圍為 0～44100 Hz</option>
+            <option value="count">對聲音每秒取樣 44,100 次</option>
+            <option value="bits">用 44,100 位元記錄頻率</option>
+          </select>
+        </div>
+        <div class="inline-row">
+          <label style="font-size:0.9rem;">2) 650MB 的 CD 錄製每首 5 分鐘、44.1kHz、16-bit、雙聲道歌曲（約 50.46MB/首），<strong>最多可完整錄製幾首</strong>？</label>
+          <input id="aud-cd-songs" type="number" class="mono" placeholder="整數" style="width:100px;" />
+        </div>
+        <button id="btn-check-3c" class="btn btn-primary btn-sm" style="margin-top:12px;" type="button">校準聲音母帶</button>
+        <div id="fb-3c" class="feedback"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:14px;flex-wrap:wrap;gap:8px;">
+        <button class="btn" data-goto-stage="2" type="button">← 返回 NODE 02</button>
+        <button class="btn btn-success" data-goto-stage="4" type="button">前往 NODE 04：時空博物館 →</button>
+      </div>
+    </section>
+
+    <!-- ================= NODE 4: 1-4 ================= -->
+    <section id="stage-4" class="stage-pane panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">NODE 04 · 1-4 數位科技的演進</div>
+          <h2 class="panel-title">時空博物館：五代電腦復原牆</h2>
+        </div>
+        <button class="btn btn-sm btn-amber" data-hint-btn="4" type="button">解鎖提示</button>
+      </div>
+
+      <div class="story-log">
+        <div class="story-log-speaker">[檔案記錄 #412]</div>
+        展示牆的電源剛斷開，5 代電腦的主要元件散落在地、IC 規格閘門鎖死、年代時間軸也亂了套。修復博物館就能取得<strong>最後 1 枚金鑰碎片</strong>！
+        <button class="btn btn-sm" style="margin-left:8px;padding:3px 8px;font-size:0.76rem;" data-speak="歡迎來到時空博物館。請復原五代電腦的核心元件、確認中型積體電路 MSI 的元件數量、校正電腦演進趨勢，並排好年代時間軸。" type="button">🔊 朗讀</button>
+      </div>
+      <div id="hint-4" class="hint-box"></div>
+
+      <!-- 4A: 五代電腦元件 -->
+      <div id="card-4a" class="sub-card">
+        <h3>任務 4A：歸位五代電腦的主要電子元件 <span id="st-4a" class="badge badge-muted">未完成</span></h3>
+        <div class="era-grid">
+          <div class="era-card">
+            <svg width="40" height="46" viewBox="0 0 40 46"><rect x="10" y="6" width="20" height="28" rx="10" fill="none" stroke="#fbbf24" stroke-width="2"/><path d="M16 18 L20 26 L24 18" stroke="#fb7185" stroke-width="2" fill="none"/><rect x="13" y="34" width="14" height="6" fill="#64748b"/></svg>
+            <div class="mono" style="font-size:0.74rem;color:var(--accent-cyan);">第一代 (1946–1954)</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">代表：ENIAC</div>
+            <select id="gen-1" style="width:100%;font-size:0.82rem;">
+              <option value="">選擇元件…</option>
+              <option value="tube">真空管</option>
+              <option value="trans">電晶體</option>
+              <option value="ic">積體電路 (IC)</option>
+              <option value="vlsi">超大型積體電路 (VLSI)</option>
+              <option value="ai">人工智慧 (AI)</option>
+            </select>
+          </div>
+          <div class="era-card">
+            <svg width="40" height="46" viewBox="0 0 40 46"><rect x="11" y="10" width="18" height="16" rx="3" fill="#64748b" stroke="#94a3b8" stroke-width="2"/><line x1="15" y1="26" x2="15" y2="42" stroke="#cbd5e1" stroke-width="2"/><line x1="20" y1="26" x2="20" y2="42" stroke="#cbd5e1" stroke-width="2"/><line x1="25" y1="26" x2="25" y2="42" stroke="#cbd5e1" stroke-width="2"/></svg>
+            <div class="mono" style="font-size:0.74rem;color:var(--accent-cyan);">第二代 (1954–1964)</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">美國貝爾實驗室研發</div>
+            <select id="gen-2" style="width:100%;font-size:0.82rem;">
+              <option value="">選擇元件…</option>
+              <option value="tube">真空管</option>
+              <option value="trans">電晶體</option>
+              <option value="ic">積體電路 (IC)</option>
+              <option value="vlsi">超大型積體電路 (VLSI)</option>
+              <option value="ai">人工智慧 (AI)</option>
+            </select>
+          </div>
+          <div class="era-card">
+            <svg width="44" height="46" viewBox="0 0 44 46"><rect x="10" y="14" width="24" height="18" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><path d="M14 14 V8 M22 14 V8 M30 14 V8 M14 32 V38 M22 32 V38 M30 32 V38" stroke="#94a3b8" stroke-width="2"/></svg>
+            <div class="mono" style="font-size:0.74rem;color:var(--accent-cyan);">第三代 (1964–1970)</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">整合至晶片 (Chip)</div>
+            <select id="gen-3" style="width:100%;font-size:0.82rem;">
+              <option value="">選擇元件…</option>
+              <option value="tube">真空管</option>
+              <option value="trans">電晶體</option>
+              <option value="ic">積體電路 (IC)</option>
+              <option value="vlsi">超大型積體電路 (VLSI)</option>
+              <option value="ai">人工智慧 (AI)</option>
+            </select>
+          </div>
+          <div class="era-card">
+            <svg width="44" height="46" viewBox="0 0 44 46"><rect x="8" y="9" width="28" height="28" rx="3" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/><rect x="15" y="16" width="14" height="14" fill="#0284c7" opacity="0.7"/></svg>
+            <div class="mono" style="font-size:0.74rem;color:var(--accent-cyan);">第四代 (1970 以後)</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">代表：個人電腦 PC</div>
+            <select id="gen-4" style="width:100%;font-size:0.82rem;">
+              <option value="">選擇元件…</option>
+              <option value="tube">真空管</option>
+              <option value="trans">電晶體</option>
+              <option value="ic">積體電路 (IC)</option>
+              <option value="vlsi">超大型積體電路 (VLSI)</option>
+              <option value="ai">人工智慧 (AI)</option>
+            </select>
+          </div>
+          <div class="era-card">
+            <svg width="44" height="46" viewBox="0 0 44 46"><circle cx="22" cy="23" r="14" fill="none" stroke="#34d399" stroke-width="2"/><circle cx="17" cy="18" r="2.5" fill="#34d399"/><circle cx="27" cy="18" r="2.5" fill="#34d399"/><circle cx="22" cy="29" r="2.5" fill="#34d399"/><path d="M17 18 L27 18 L22 29 Z" stroke="#34d399" fill="none" stroke-width="1.5"/></svg>
+            <div class="mono" style="font-size:0.74rem;color:var(--accent-cyan);">第五代 (1990 以後)</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">學習與思考判斷能力</div>
+            <select id="gen-5" style="width:100%;font-size:0.82rem;">
+              <option value="">選擇元件…</option>
+              <option value="tube">真空管</option>
+              <option value="trans">電晶體</option>
+              <option value="ic">積體電路 (IC)</option>
+              <option value="vlsi">超大型積體電路 (VLSI)</option>
+              <option value="ai">人工智慧 (AI)</option>
+            </select>
+          </div>
+        </div>
+        <button id="btn-check-4a" class="btn btn-primary btn-sm" style="margin-top:12px;" type="button">復原展示牆</button>
+        <div id="fb-4a" class="feedback"></div>
+      </div>
+
+      <!-- 4B: MSI 與發展趨勢 -->
+      <div id="card-4b" class="sub-card">
+        <h3>任務 4B：IC 元件規格閘門與 7 項發展趨勢開關 <span id="st-4b" class="badge badge-muted">未完成</span></h3>
+        <div class="inline-row" style="margin-top:0;">
+          <label style="font-size:0.9rem;">1) 一顆 <strong>中型積體電路 (MSI)</strong> 晶片可包含多少個電子元件？</label>
+          <select id="msi-range">
+            <option value="">請選擇…</option>
+            <option value="lt100">100 以下（SSI）</option>
+            <option value="100-1k">100 ～ 1,000</option>
+            <option value="1k-10k">1,000 ～ 10,000（LSI）</option>
+            <option value="10k-1m">10,000 ～ 1,000,000（VLSI）</option>
+            <option value="gt1m">1,000,000 以上（ULSI）</option>
+          </select>
+        </div>
+        <p style="margin:12px 0 6px;font-size:0.88rem;color:var(--text-muted);">2) 將以下 7 項電腦發展趨勢撥到正確方向（有幾項目前故意撥反了！）：</p>
+        <div id="trend-switches" class="trend-grid"></div>
+        <button id="btn-check-4b" class="btn btn-primary btn-sm" style="margin-top:12px;" type="button">通電驗證趨勢</button>
+        <div id="fb-4b" class="feedback"></div>
+      </div>
+
+      <!-- 4C: 數位科技演進史排序 -->
+      <div id="card-4c" class="sub-card">
+        <h3>任務 4C：排列數位科技演進史時間軸 <span id="st-4c" class="badge badge-muted">未完成</span></h3>
+        <p style="margin:0 0 8px;font-size:0.88rem;color:var(--text-muted);">請由<strong>最早到最晚</strong>依序點擊 5 個歷史里程碑：</p>
+        <div id="tl-slots" class="slot-grid"></div>
+        <div id="tl-pool" class="chip-pool" style="margin-top:10px;"></div>
+        <div class="inline-row">
+          <button id="btn-check-4c" class="btn btn-primary btn-sm" type="button">鎖定時間軸</button>
+          <button id="btn-reset-4c" class="btn btn-sm" type="button">清空重排</button>
+        </div>
+        <div id="fb-4c" class="feedback"></div>
+      </div>
+
+      <div style="text-align:right;margin-top:14px;">
+        <button class="btn btn-success" data-goto-stage="5" type="button">前往最終啟動台 →</button>
+      </div>
+    </section>
+
+    <!-- ================= NODE 5: FINAL ================= -->
+    <section id="stage-5" class="stage-pane panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">FINAL NODE · SECTOR 01 LAUNCH CONSOLE</div>
+          <h2 class="panel-title">方舟啟動台：輸入磁區總金鑰</h2>
+        </div>
+        <button class="btn btn-sm btn-amber" data-hint-btn="5" type="button">解鎖提示</button>
+      </div>
+
+      <div id="hint-5" class="hint-box"></div>
+
+      <div id="final-lock-view">
+        <div class="story-log">
+          <div class="story-log-speaker">[ARK-OS 核心驗證]</div>
+          收集完 4 枚金鑰碎片後，請依序填入<strong>4 碼磁區金鑰</strong>，並輸入在 NODE 03 檔案殘頁中看到的中文「<strong>台</strong>」字 <strong>Unicode 16 進位編碼（4 碼）</strong>作為最終認證簽章！
+        </div>
+
+        <div class="sub-card" style="text-align:center;">
+          <div style="margin-bottom:10px;color:var(--text-muted);font-size:0.9rem;">目前收集碎片狀態：</div>
+          <div id="final-shard-preview" style="display:flex;justify-content:center;gap:12px;margin-bottom:18px;"></div>
+
+          <div class="inline-row" style="justify-content:center;">
+            <input id="final-key-1" type="text" class="mono" maxlength="4" placeholder="4碼碎片" style="width:140px;text-align:center;font-size:1.25rem;letter-spacing:0.15em;text-transform:uppercase;" />
+            <span class="mono" style="font-size:1.4rem;color:var(--accent-cyan);">—</span>
+            <input id="final-key-2" type="text" class="mono" maxlength="4" placeholder="台Unicode" style="width:150px;text-align:center;font-size:1.25rem;letter-spacing:0.15em;text-transform:uppercase;" />
+          </div>
+          <div style="margin-top:16px;">
+            <button id="btn-final-unlock" class="btn btn-primary" style="padding:12px 28px;font-size:1.05rem;" type="button">啟動 Sector 01 核心</button>
+          </div>
+          <div id="fb-final" class="feedback" style="max-width:460px;margin:12px auto 0;"></div>
+        </div>
+      </div>
+
+      <div id="final-cert-view" style="display:none;">
+        <div class="cert-box">
+          <div class="badge badge-emerald" style="margin-bottom:8px;">SECTOR 01 RESTORED · 修復成功</div>
+          <h2 style="margin:6px 0;color:#fef3c7;">《覺醒磁區：數位科技基本概念》通關憑證</h2>
+          <p id="cert-player-line" style="margin:4px 0;color:var(--text-muted);"></p>
+          <div class="cert-code" id="cert-verify-code">CH01-000000</div>
+          <div class="stat-grid">
+            <div class="stat-cell"><div class="label">修復耗時</div><div class="value" id="cert-time">00:00</div></div>
+            <div class="stat-cell"><div class="label">錯誤次數</div><div class="value" id="cert-err">0</div></div>
+            <div class="stat-cell"><div class="label">提示使用</div><div class="value" id="cert-hints">0</div></div>
+            <div class="stat-cell"><div class="label">評價星等</div><div class="value" id="cert-stars" style="color:var(--accent-amber);">★★★</div></div>
+          </div>
+          <div style="font-size:0.86rem;color:#cbd5e1;margin:10px 0 18px;">
+            已同步解鎖總控台 <strong>Sector 01 已修復</strong> 狀態！等待老師匯入第 2 份投影片即可挑戰 Sector 02。
+          </div>
+          <div class="inline-row" style="justify-content:center;">
+            <button id="btn-copy-cert" class="btn btn-amber" type="button">複製通關報告（交給老師）</button>
+            <a href="../index.html" class="btn btn-primary" style="text-decoration:none;">返回 14 磁區總控台</a>
+            <button id="btn-replay-ch01" class="btn btn-sm" type="button">重新遊玩本關</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Sector 01：數位科技基本概念（1-1 ~ 1-4）｜ 進度自動保存於瀏覽器 localStorage
+    </footer>
+  </main>
+
+  <div id="ark-toast" class="toast"></div>
+
+  <script src="../js/levels-config.js"></script>
+  <script src="../js/ark-core.js"></script>
+  <script>
+    (function () {
+      const LEVEL_ID = 1;
+      const LEVEL_CODE = "CH01";
+      ArkCore.bindGlobalToggles();
+
+      // 恢復或初始化存檔
+      const saved = ArkCore.getLevelState(LEVEL_ID) || {};
+      const state = {
+        started: true,
+        elapsedSec: saved.elapsedSec || 0,
+        errors: saved.errors || 0,
+        hintsUsed: saved.hintsUsed || 0,
+        hintIdx: saved.hintIdx || { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+        solved: Object.assign({
+          "1a": false, "1b": false, "1c": false, "1d": false,
+          "2a": false, "2b": false, "2c": false, "2d": false,
+          "3a": false, "3b": false, "3c": false,
+          "4a": false, "4b": false, "4c": false
+        }, saved.solved || {}),
+        completed: Boolean(saved.completed),
+        verifyCode: saved.verifyCode || ""
+      };
+
+      const HINTS = {
+        1: [
+          "1A：記得流程是「取得 → 資料(成績) → 處理 → 資訊(總分/排名) → 分析 → 知識(選派選手) → 行動 → 智慧(教戰守則)」。",
+          "1B：缺值用「補值」；明顯錯誤異常值（如 -99.9 秒）用「刪值」；文字改 1/0 用「轉換」。",
+          "1C & 1D：1 Byte = 8 bits = 2³ bits，所以 250GB = 250×2³⁰ Bytes = 250×2³³ bits（不是 2⁴⁰ bits！）；TB÷KB = 2⁴⁰÷2¹⁰ = 2³⁰。"
+        ],
+        2: [
+          "2A：4 進位只能用 0、1、2、3，檢查哪張門卡出現了超過 3 的數字。",
+          "2B & 2C：01001110₂=78，132₈=90，19₁₆=25，加總 113₁₀ 即可；2010÷16 = 125 餘 10(A)，繼續除到商為 0。",
+          "2D：二進位小數 10010111.11 切 3 位一組為 010 | 010 | 111 . 110 → 227.6₈。"
+        ],
+        3: [
+          "3A：A=41H，Z=A+25=65+25=90=5AH，0=30H 故 8=38H。α 族有 12 個符號，2³=8 不夠，2⁴=16 才夠。",
+          "3B：點陣圖放大出現鋸齒；2⁸=256 種灰階需 8 bits；全彩 24 bits = 2²⁴ = 16,777,216 色。",
+          "3C：44100 Hz 代表每秒取樣 44,100 次；650 ÷ 50.46 ≈ 12.88，完整歌曲最多錄 12 首。"
+        ],
+        4: [
+          "4A：一真空管 → 二電晶體 → 三積體電路 IC → 四 VLSI → 五 AI。",
+          "4B：MSI（中型）為 100～1,000 個元件；注意體積「愈來愈小」、存取時間「愈來愈短」，其餘 5 項皆變大/變快/變複雜/變強/變高。",
+          "4C：1940s 電腦誕生 → 1960s 網路問世 → 1970s 個人電腦出現 → 1990s 網際網路普及 → 2000s 智慧型手機流行。"
+        ],
+        5: [
+          "前半段 4 碼就是 4 個節點收集到的金鑰碎片：D A 7 A。",
+          "後半段 4 碼請回看 NODE 03 檔案殘頁：中文「台」的 Unicode 16 進位值為 53F0。"
+        ]
+      };
+
+      const SHARDS = { 1: "D", 2: "A", 3: "7", 4: "A" };
+      const NODE_SUBS = {
+        1: ["1a", "1b", "1c", "1d"],
+        2: ["2a", "2b", "2c", "2d"],
+        3: ["3a", "3b", "3c"],
+        4: ["4a", "4b", "4c"]
+      };
+
+      function persist() {
+        ArkCore.saveLevelState(LEVEL_ID, state);
+      }
+
+      function setBanner() {
+        const pl = ArkCore.getPlayer();
+        const who = pl.name ? `${pl.classGroup ? pl.classGroup + " " : ""}${pl.name}` : "未登錄（可回總控台填寫）";
+        const el = document.getElementById("agent-banner");
+        if (el) el.textContent = `特勤員：${who} ｜ 錯誤 ${state.errors} ｜ 提示 ${state.hintsUsed}`;
+      }
+
+      function setFeedback(id, ok, msg) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = "feedback show " + (ok ? "ok" : "err");
+        el.textContent = msg;
+      }
+
+      function recordError() {
+        state.errors += 1;
+        ArkCore.sfx.err();
+        setBanner();
+        persist();
+      }
+
+      function markSolved(subKey, msg) {
+        const wasSolved = state.solved[subKey];
+        state.solved[subKey] = true;
+        const card = document.getElementById("card-" + subKey);
+        const badge = document.getElementById("st-" + subKey);
+        if (card) card.classList.add("solved");
+        if (badge) {
+          badge.className = "badge badge-emerald";
+          badge.textContent = "已修復 ✓";
+        }
+        setFeedback("fb-" + subKey, true, msg);
+
+        const nodeNum = Number(subKey[0]);
+        const allNodeDone = NODE_SUBS[nodeNum].every((k) => state.solved[k]);
+        if (!wasSolved) {
+          if (allNodeDone) {
+            ArkCore.sfx.unlock();
+            ArkCore.showToast(`🎉 NODE 0${nodeNum} 修復完成！獲得金鑰碎片【${SHARDS[nodeNum]}】`, 4000);
+            ArkCore.speak(`節點 ${nodeNum} 修復完成，獲得金鑰碎片 ${SHARDS[nodeNum]}`);
+          } else {
+            ArkCore.sfx.ok();
+          }
+        }
+        updateProgressUI();
+        persist();
+      }
+
+      function updateProgressUI() {
+        const allKeys = Object.keys(state.solved);
+        const doneKeys = allKeys.filter((k) => state.solved[k]).length;
+        const pct = Math.round((doneKeys / allKeys.length) * 100);
+        const fill = document.getElementById("ch01-progress-fill");
+        if (fill) fill.style.width = `${pct}%`;
+
+        let unlockedShards = 0;
+        for (let n = 1; n <= 4; n++) {
+          const isDone = NODE_SUBS[n].every((k) => state.solved[k]);
+          const shardEl = document.getElementById("shard-" + n);
+          const tabSt = document.getElementById("tab-st-" + n);
+          const tabBtn = document.querySelector(`.stage-tab[data-stage="${n}"]`);
+          if (isDone) {
+            unlockedShards++;
+            if (shardEl) {
+              shardEl.classList.add("unlocked");
+              shardEl.querySelector(".s-val").textContent = SHARDS[n];
+            }
+            if (tabSt) tabSt.textContent = "已修復 ✓";
+            if (tabBtn) tabBtn.classList.add("done");
+          } else {
+            const someDone = NODE_SUBS[n].some((k) => state.solved[k]);
+            if (tabSt) tabSt.textContent = someDone ? "修復中" : "待修復";
+          }
+        }
+
+        const tabSt5 = document.getElementById("tab-st-5");
+        const tabBtn5 = document.querySelector('.stage-tab[data-stage="5"]');
+        if (state.completed) {
+          if (tabSt5) tabSt5.textContent = "已通關 ✓";
+          if (tabBtn5) tabBtn5.classList.add("done");
+        } else if (unlockedShards === 4) {
+          if (tabSt5) tabSt5.textContent = "可啟動！";
+        } else {
+          if (tabSt5) tabSt5.textContent = `${unlockedShards}/4 碎片`;
+        }
+
+        // 最終頁碎片預覽
+        const preview = document.getElementById("final-shard-preview");
+        if (preview) {
+          preview.innerHTML = [1, 2, 3, 4].map((n) => {
+            const ok = NODE_SUBS[n].every((k) => state.solved[k]);
+            return `<div class="shard-slot ${ok ? "unlocked" : ""}"><span class="s-idx">1-${n}</span><span class="s-val">${ok ? SHARDS[n] : "?"}</span></div>`;
+          }).join("");
+        }
+
+        // 恢復各小卡狀態樣式
+        allKeys.forEach((k) => {
+          if (state.solved[k]) {
+            const card = document.getElementById("card-" + k);
+            const badge = document.getElementById("st-" + k);
+            if (card) card.classList.add("solved");
+            if (badge) {
+              badge.className = "badge badge-emerald";
+              badge.textContent = "已修復 ✓";
+            }
+          }
+        });
+      }
+
+      // 計時器
+      const timerEl = document.getElementById("timer-display");
+      setInterval(() => {
+        if (!state.completed) {
+          state.elapsedSec += 1;
+          if (timerEl) timerEl.textContent = ArkCore.formatDuration(state.elapsedSec);
+          if (state.elapsedSec % 10 === 0) persist();
+        }
+      }, 1000);
+      if (timerEl) timerEl.textContent = ArkCore.formatDuration(state.elapsedSec);
+
+      // 頁籤切換
+      function gotoStage(n) {
+        document.querySelectorAll(".stage-tab").forEach((b) => {
+          b.classList.toggle("active", b.dataset.stage === String(n));
+        });
+        document.querySelectorAll(".stage-pane").forEach((p) => {
+          p.classList.toggle("active", p.id === "stage-" + n);
+        });
+        ArkCore.sfx.click();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.querySelectorAll(".stage-tab").forEach((b) => {
+        b.addEventListener("click", () => gotoStage(b.dataset.stage));
+      });
+      document.querySelectorAll("[data-goto-stage]").forEach((b) => {
+        b.addEventListener("click", () => gotoStage(b.dataset.gotoStage));
+      });
+
+      // 語音朗讀按鈕
+      document.querySelectorAll("[data-speak]").forEach((b) => {
+        b.addEventListener("click", () => ArkCore.speak(b.dataset.speak, true));
+      });
+
+      // 提示系統
+      function renderHints(node) {
+        const box = document.getElementById("hint-" + node);
+        if (!box) return;
+        const count = state.hintIdx[node] || 0;
+        if (count === 0) return;
+        box.classList.add("show");
+        box.innerHTML = HINTS[node].slice(0, count).map((h, i) => `<div class="hint-item">💡 <strong>提示 ${i + 1}：</strong>${h}</div>`).join("");
+      }
+      document.querySelectorAll("[data-hint-btn]").forEach((btn) => {
+        const node = Number(btn.dataset.hintBtn);
+        renderHints(node);
+        btn.addEventListener("click", () => {
+          const cur = state.hintIdx[node] || 0;
+          if (cur < HINTS[node].length) {
+            state.hintIdx[node] = cur + 1;
+            state.hintsUsed += 1;
+            ArkCore.sfx.hint();
+            renderHints(node);
+            setBanner();
+            persist();
+          } else {
+            ArkCore.showToast("此節點的所有提示皆已展開！");
+          }
+        });
+      });
+
+      // ========== 1A: DIKW 流程排序 ==========
+      const dikwAnswer = ["資料取得", "資料（成績）", "資料處理", "資訊（總分／排名）", "資料分析", "知識（選派選手）", "採取行動", "智慧（教戰守則）"];
+      const dikwShuffled = ["知識（選派選手）", "資料處理", "智慧（教戰守則）", "資料取得", "資訊（總分／排名）", "採取行動", "資料（成績）", "資料分析"];
+      let dikwPicked = Array(8).fill(null);
+
+      function renderDikw() {
+        const slotsEl = document.getElementById("dikw-slots");
+        const poolEl = document.getElementById("dikw-pool");
+        slotsEl.innerHTML = dikwPicked.map((val, idx) =>
+          `<div class="seq-slot" data-dikw-slot="${idx}"><span class="seq-idx">${idx + 1}</span><span>${val || "點選填入"}</span></div>`
+        ).join("");
+        poolEl.innerHTML = dikwShuffled.map((item) => {
+          const used = dikwPicked.includes(item);
+          return `<button type="button" class="sort-chip ${used ? "used" : ""}" data-dikw-chip="${item}" ${used ? "disabled" : ""}>${item}</button>`;
+        }).join("");
+        slotsEl.querySelectorAll("[data-dikw-slot]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const idx = Number(el.dataset.dikwSlot);
+            if (dikwPicked[idx]) {
+              dikwPicked[idx] = null;
+              ArkCore.sfx.click();
+              renderDikw();
+            }
+          });
+        });
+        poolEl.querySelectorAll("[data-dikw-chip]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const empty = dikwPicked.indexOf(null);
+            if (empty === -1) return;
+            dikwPicked[empty] = el.dataset.dikwChip;
+            ArkCore.sfx.click();
+            renderDikw();
+          });
+        });
+      }
+      renderDikw();
+      document.getElementById("btn-reset-1a").addEventListener("click", () => {
+        dikwPicked = Array(8).fill(null);
+        renderDikw();
+        ArkCore.sfx.click();
+      });
+      document.getElementById("btn-check-1a").addEventListener("click", () => {
+        if (dikwPicked.includes(null)) {
+          setFeedback("fb-1a", false, "請先填滿全部 8 個流程槽位！");
+          return;
+        }
+        const ok = dikwAnswer.every((v, i) => dikwPicked[i] === v);
+        if (ok) {
+          markSolved("1a", "流程鏈完全吻合！資料 → 資訊 → 知識 → 智慧演進通道恢復正常。");
+        } else {
+          recordError();
+          setFeedback("fb-1a", false, "順序還有出入喔！請確認動作與產物的先後關係。");
+        }
+      });
+
+      // ========== 1B: GIGO ==========
+      document.getElementById("btn-check-1b").addEventListener("click", () => {
+        const g1 = document.getElementById("gigo-1").value;
+        const g2 = document.getElementById("gigo-2").value;
+        const g3 = document.getElementById("gigo-3").value;
+        if (g1 === "fill" && g2 === "del" && g3 === "conv") {
+          markSolved("1b", "異常數據清理完成！缺值補值、異常刪值、文字轉 1/0 轉換，徹底阻絕 GIGO。");
+        } else {
+          recordError();
+          setFeedback("fb-1b", false, "清理手法有誤！請分別核對「缺值」「異常錯誤」「男/女→1/0」。");
+        }
+      });
+
+      // ========== 1C: 資料處理模式 ==========
+      document.getElementById("btn-check-1c").addEventListener("click", () => {
+        const p1 = document.getElementById("proc-1").value;
+        const p2 = document.getElementById("proc-2").value;
+        const p3 = document.getElementById("proc-3").value;
+        const p4 = document.getElementById("proc-4").value;
+        if (p1 === "int_rt" && p2 === "batch" && p3 === "atm" && p4 === "dist") {
+          markSolved("1c", "4 台終端機銘牌掛回正確！記住：即時處理系統一定是連線系統。");
+        } else {
+          recordError();
+          setFeedback("fb-1c", false, "至少有一台終端機分類錯誤！可展開提示查看對應關係。");
+        }
+      });
+
+      // ========== 1D: 儲存單位 ==========
+      let capFakeSel = "";
+      document.querySelectorAll("#cap-fake-opts .opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          capFakeSel = btn.dataset.val;
+          document.querySelectorAll("#cap-fake-opts .opt-btn").forEach((b) => b.classList.toggle("selected", b === btn));
+          ArkCore.sfx.click();
+        });
+      });
+      document.getElementById("btn-check-1d").addEventListener("click", () => {
+        const photos = document.getElementById("cap-photos").value;
+        const exp = document.getElementById("cap-tb-kb").value.trim();
+        if (capFakeSel === "D" && photos === "6500" && exp === "30") {
+          markSolved("1d", "假標籤已剔除！（250GB = 250×2³⁰ Bytes = 250×2³³ bits；32×1024÷5 ≈ 6554 張；TB÷KB = 2³⁰。）");
+        } else {
+          recordError();
+          setFeedback("fb-1d", false, "核對未通過：請檢查 bits/Bytes 的 8 倍（2³）換算、32GB÷5MB 與 TB÷KB 指數差。");
+        }
+      });
+
+      // ========== 2: 對照表 + 互動分組器 ==========
+      const refBody = document.getElementById("base-ref-body");
+      if (refBody) {
+        let rows = "";
+        for (let i = 0; i < 8; i++) {
+          const j = i + 8;
+          rows += `<tr>
+            <td>${i}</td><td>${i.toString(2).padStart(4, "0")}</td><td>${i.toString(8)}</td><td>${i.toString(16).toUpperCase()}</td>
+            <td>${j}</td><td>${j.toString(2).padStart(4, "0")}</td><td>${j.toString(8)}</td><td>${j.toString(16).toUpperCase()}</td>
+          </tr>`;
+        }
+        refBody.innerHTML = rows;
+      }
+
+      function renderBitGroup(size) {
+        const raw = document.getElementById("helper-bin-in").value.trim();
+        const out = document.getElementById("helper-bin-out");
+        if (!/^[01]+(\.[01]+)?$/.test(raw)) {
+          out.innerHTML = `<span style="color:var(--accent-coral);font-size:0.86rem;">請輸入有效的二進位數字（僅限 0、1 與小數點）。</span>`;
+          return;
+        }
+        const [intPart, fracPart = ""] = raw.split(".");
+        const padIntLen = Math.ceil(intPart.length / size) * size;
+        const pInt = intPart.padStart(padIntLen, "0");
+        const intChunks = pInt.match(new RegExp(`.{1,${size}}`, "g")) || [];
+
+        const html = intChunks.map((c) => {
+          const v = parseInt(c, 2).toString(size === 3 ? 8 : 16).toUpperCase();
+          return `<div class="bit-chunk">${c}<small>= ${v}</small></div>`;
+        });
+        if (fracPart) {
+          const padFracLen = Math.ceil(fracPart.length / size) * size;
+          const pFrac = fracPart.padEnd(padFracLen, "0");
+          const fracChunks = pFrac.match(new RegExp(`.{1,${size}}`, "g")) || [];
+          html.push(`<div style="display:flex;align-items:center;font-size:1.5rem;font-weight:800;color:var(--accent-cyan);">.</div>`);
+          fracChunks.forEach((c) => {
+            const v = parseInt(c, 2).toString(size === 3 ? 8 : 16).toUpperCase();
+            html.push(`<div class="bit-chunk">${c}<small>= ${v}</small></div>`);
+          });
+        }
+        out.innerHTML = html.join("");
+        ArkCore.sfx.click();
+      }
+      document.getElementById("btn-group-3").addEventListener("click", () => renderBitGroup(3));
+      document.getElementById("btn-group-4").addEventListener("click", () => renderBitGroup(4));
+      renderBitGroup(3);
+
+      // 2A
+      let badBaseSel = "";
+      document.querySelectorAll("#bad-base-opts .opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          badBaseSel = btn.dataset.val;
+          document.querySelectorAll("#bad-base-opts .opt-btn").forEach((b) => b.classList.toggle("selected", b === btn));
+          ArkCore.sfx.click();
+        });
+      });
+      document.getElementById("btn-check-2a").addEventListener("click", () => {
+        if (badBaseSel === "C") {
+          markSolved("2a", "成功識破！(2410)₄ 出現了數字「4」，違反 4 進制只能存放 0～3 的定義。");
+        } else {
+          recordError();
+          setFeedback("fb-2a", false, "這張門卡是合法的喔！請再檢查每個數字符號是否小於其基底。");
+        }
+      });
+
+      // 2B
+      document.getElementById("btn-check-2b").addEventListener("click", () => {
+        const val = document.getElementById("base-sum-in").value.trim();
+        if (val === "306") {
+          markSolved("2b", "計算精準！78 + 113 + 90 + 25 = 306₁₀。");
+        } else {
+          recordError();
+          setFeedback("fb-2b", false, "總和有誤！請分別將 2、8、16 進位轉回 10 進位再相加。");
+        }
+      });
+
+      // 2C
+      document.getElementById("btn-check-2c").addEventListener("click", () => {
+        const val = document.getElementById("base-hex-in").value.trim().toUpperCase().replace(/^0X/, "");
+        if (val === "07DA" || val === "7DA") {
+          markSolved("2c", "轉換正確！2010₁₀ = 07DA₁₆。");
+        } else {
+          recordError();
+          setFeedback("fb-2c", false, "答案不正確！提醒：連除 16 取餘數，由下往上排列，10=A、13=D。");
+        }
+      });
+
+      // 2D
+      document.getElementById("btn-check-2d").addEventListener("click", () => {
+        const val = document.getElementById("base-oct-in").value.trim();
+        if (val === "227.6") {
+          markSolved("2d", "轉盤開啟！10010111.11₂ → 010 010 111 . 110 → 227.6₈。");
+        } else {
+          recordError();
+          setFeedback("fb-2d", false, "不正確！可以把題目貼入上方「3 位一組」草稿機驗證看看。");
+        }
+      });
+
+      // ========== 3A: 文字編碼 ==========
+      document.getElementById("btn-check-3a").addEventListener("click", () => {
+        const asc = document.getElementById("enc-ascii-in").value.trim().toUpperCase();
+        const alpha = document.getElementById("enc-alpha-bits").value;
+        const tw = document.getElementById("enc-tw-name").value;
+        if (asc === "AZ8" && alpha === "4" && tw === "Big5") {
+          markSolved("3a", "文字譯碼完成！41H=A、5AH=Z、38H=8；12 種符號最少 4 bits；國內繁中編碼為 Big5。");
+        } else {
+          recordError();
+          setFeedback("fb-3a", false, "尚有項目不正確：檢查看看 5AH 距離 41H 差多少（16進位減法），以及 2ⁿ ≥ 12。");
+        }
+      });
+
+      // ========== 3B: SVG 放大鏡與色彩位元滑桿 ==========
+      document.querySelectorAll("[data-zoom]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const z = btn.dataset.zoom;
+          document.querySelectorAll("[data-zoom]").forEach((b) => b.classList.toggle("active", b === btn));
+          document.getElementById("svg-bitmap").style.transform = `scale(${z})`;
+          document.getElementById("svg-vector").style.transform = `scale(${z})`;
+          ArkCore.sfx.click();
+        });
+      });
+
+      const bitModes = [
+        { label: "1 bit（2 色：黑白）", bg: "linear-gradient(90deg, #000 0% 50%, #fff 50% 100%)" },
+        { label: "4 bits（16 色）", bg: "linear-gradient(90deg, #000 0% 12.5%, #1d4ed8 12.5% 25%, #059669 25% 37.5%, #06b6d4 37.5% 50%, #dc2626 50% 62.5%, #d97706 62.5% 75%, #9333ea 75% 87.5%, #f8fafc 87.5% 100%)" },
+        { label: "8 bits（256 灰階 / 256 色）", bg: "linear-gradient(90deg, #000, #333, #666, #999, #ccc, #fff)" },
+        { label: "24 bits（RGB 全彩 16,777,216 色）", bg: "linear-gradient(90deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899)" }
+      ];
+      const cbSlider = document.getElementById("color-bit-slider");
+      const cbLabel = document.getElementById("color-bit-label");
+      const cbBar = document.getElementById("color-swatch-bar");
+      function paintColorBar() {
+        const m = bitModes[Number(cbSlider.value)];
+        cbLabel.textContent = m.label;
+        cbBar.style.background = m.bg;
+      }
+      cbSlider.addEventListener("input", paintColorBar);
+      paintColorBar();
+
+      document.getElementById("btn-check-3b").addEventListener("click", () => {
+        const t = document.getElementById("img-type-in").value;
+        const g = document.getElementById("img-gray-bits").value;
+        const c = document.getElementById("img-full-colors").value;
+        if (t === "bitmap" && g === "8" && c === "16777216") {
+          markSolved("3b", "影像參數校正完畢！點陣圖放大有鋸齒；256 灰階 = 8 bits；RGB 全彩 = 24 bits = 16,777,216 色。");
+        } else {
+          recordError();
+          setFeedback("fb-3b", false, "請核對點陣圖與向量圖差異、2⁸=256 以及 256×256×256 全彩計算。");
+        }
+      });
+
+      // ========== 3C: 聲波示波器 ==========
+      const rates = [4, 8, 22.05, 44.1];
+      const depths = [4, 8, 16];
+      const rateSlider = document.getElementById("rate-slider");
+      const depthSlider = document.getElementById("depth-slider");
+      const rateLabel = document.getElementById("rate-label");
+      const depthLabel = document.getElementById("depth-label");
+      const scopeCanvas = document.getElementById("audio-scope");
+
+      function drawScope() {
+        if (!scopeCanvas) return;
+        const ctx = scopeCanvas.getContext("2d");
+        const w = scopeCanvas.width;
+        const h = scopeCanvas.height;
+        const rIdx = Number(rateSlider.value);
+        const dIdx = Number(depthSlider.value);
+        const r = rates[rIdx];
+        const d = depths[dIdx];
+        rateLabel.textContent = `${r} kHz`;
+        depthLabel.textContent = `${d} bits`;
+
+        ctx.clearRect(0, 0, w, h);
+        // 中軸
+        ctx.strokeStyle = "rgba(148,163,184,0.22)";
+        ctx.beginPath();
+        ctx.moveTo(0, h / 2);
+        ctx.lineTo(w, h / 2);
+        ctx.stroke();
+
+        // 原始類比波形
+        ctx.strokeStyle = "#fb7185";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x++) {
+          const t = (x / w) * 4 * Math.PI;
+          const amp = (Math.sin(t) * 0.65 + Math.sin(t * 2.1) * 0.35);
+          const y = h / 2 - amp * (h * 0.38);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // 模擬取樣點數與量化階數
+        const samples = [14, 24, 52, 96][rIdx];
+        const levels = [4, 10, 48][dIdx];
+        const stepX = w / samples;
+
+        ctx.strokeStyle = "#22d3ee";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < samples; i++) {
+          const x = i * stepX;
+          const t = (x / w) * 4 * Math.PI;
+          const amp = (Math.sin(t) * 0.65 + Math.sin(t * 2.1) * 0.35);
+          const q = Math.round(((amp + 1) / 2) * levels) / levels * 2 - 1;
+          const y = h / 2 - q * (h * 0.38);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          ctx.lineTo(x + stepX, y);
+        }
+        ctx.stroke();
+      }
+      rateSlider.addEventListener("input", drawScope);
+      depthSlider.addEventListener("input", drawScope);
+      drawScope();
+
+      document.getElementById("btn-play-sample").addEventListener("click", () => {
+        const r = rates[Number(rateSlider.value)];
+        const d = depths[Number(depthSlider.value)];
+        ArkCore.playQuantizedSample(r, d);
+        ArkCore.showToast(`正在播放：${r} kHz / ${d} bits 模擬音質`);
+      });
+
+      document.getElementById("btn-check-3c").addEventListener("click", () => {
+        const hz = document.getElementById("aud-hz-meaning").value;
+        const songs = document.getElementById("aud-cd-songs").value.trim();
+        if (hz === "count" && songs === "12") {
+          markSolved("3c", "聲波母帶修復完畢！44100 Hz = 每秒取樣 44,100 次；650 ÷ 50.46 ≈ 12.88 → 完整錄製 12 首。");
+        } else {
+          recordError();
+          setFeedback("fb-3c", false, "答案有誤！提示：完整歌曲不能四捨五入進位喔，650 ÷ 50.46 無條件捨去是多少？");
+        }
+      });
+
+      // ========== 4A: 五代電腦 ==========
+      document.getElementById("btn-check-4a").addEventListener("click", () => {
+        const ok =
+          document.getElementById("gen-1").value === "tube" &&
+          document.getElementById("gen-2").value === "trans" &&
+          document.getElementById("gen-3").value === "ic" &&
+          document.getElementById("gen-4").value === "vlsi" &&
+          document.getElementById("gen-5").value === "ai";
+        if (ok) {
+          markSolved("4a", "五代電腦展示牆復原完畢！真空管 → 電晶體 → IC → VLSI → AI。");
+        } else {
+          recordError();
+          setFeedback("fb-4a", false, "部分世代的電子元件放錯了喔！請再對照年代與代表特色。");
+        }
+      });
+
+      // ========== 4B: MSI 與趨勢開關 ==========
+      const trends = [
+        { id: "size", label: "體積", a: "愈來愈小", b: "愈來愈大", ans: "愈來愈小", cur: "愈來愈大" },
+        { id: "arch", label: "硬體架構", a: "愈來愈簡單", b: "愈來愈複雜", ans: "愈來愈複雜", cur: "愈來愈複雜" },
+        { id: "perf", label: "功能與性能", a: "愈來愈弱", b: "愈來愈強", ans: "愈來愈強", cur: "愈來愈強" },
+        { id: "rel", label: "可靠度與精確性", a: "愈來愈低", b: "愈來愈高", ans: "愈來愈高", cur: "愈來愈高" },
+        { id: "cpu", label: "CPU 執行速度", a: "愈來愈快", b: "愈來愈慢", ans: "愈來愈快", cur: "愈來愈慢" },
+        { id: "acc", label: "記憶體存取時間", a: "愈來愈短", b: "愈來愈長", ans: "愈來愈短", cur: "愈來愈長" },
+        { id: "mem", label: "記憶體容量", a: "愈來愈大", b: "愈來愈小", ans: "愈來愈大", cur: "愈來愈大" }
+      ];
+      const trendEl = document.getElementById("trend-switches");
+      function renderTrends() {
+        trendEl.innerHTML = trends.map((t, i) => `
+          <div class="trend-row">
+            <span>${t.label}</span>
+            <button type="button" class="btn btn-sm ${t.cur === t.ans ? "" : ""}" data-trend-idx="${i}" style="min-width:108px;border-color:rgba(34,211,238,0.45);color:var(--accent-cyan);">
+              ${t.cur}
+            </button>
+          </div>
+        `).join("");
+        trendEl.querySelectorAll("[data-trend-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const t = trends[Number(btn.dataset.trendIdx)];
+            t.cur = (t.cur === t.a) ? t.b : t.a;
+            ArkCore.sfx.click();
+            renderTrends();
+          });
+        });
+      }
+      renderTrends();
+
+      document.getElementById("btn-check-4b").addEventListener("click", () => {
+        const msi = document.getElementById("msi-range").value;
+        const allTrendsOk = trends.every((t) => t.cur === t.ans);
+        if (msi === "100-1k" && allTrendsOk) {
+          markSolved("4b", "規格閘門通電！MSI 為 100～1,000 個元件，7 項發展趨勢全部校正成功。");
+        } else {
+          recordError();
+          setFeedback("fb-4b", false, "尚未通電！請確認 MSI 範圍，並檢查「體積」「CPU 執行速度」「記憶體存取時間」方向。");
+        }
+      });
+
+      // ========== 4C: 時間軸排序 ==========
+      const tlAnswer = ["1940s 電腦誕生", "1960s 網路問世", "1970s 個人電腦出現", "1990s 網際網路普及", "2000s 智慧型手機流行"];
+      const tlShuffled = ["1990s 網際網路普及", "1940s 電腦誕生", "2000s 智慧型手機流行", "1970s 個人電腦出現", "1960s 網路問世"];
+      let tlPicked = Array(5).fill(null);
+
+      function renderTl() {
+        const slotsEl = document.getElementById("tl-slots");
+        const poolEl = document.getElementById("tl-pool");
+        slotsEl.innerHTML = tlPicked.map((val, idx) =>
+          `<div class="seq-slot" data-tl-slot="${idx}"><span class="seq-idx">${idx + 1}</span><span>${val || "點選填入"}</span></div>`
+        ).join("");
+        poolEl.innerHTML = tlShuffled.map((item) => {
+          const used = tlPicked.includes(item);
+          return `<button type="button" class="sort-chip ${used ? "used" : ""}" data-tl-chip="${item}" ${used ? "disabled" : ""}>${item}</button>`;
+        }).join("");
+        slotsEl.querySelectorAll("[data-tl-slot]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const idx = Number(el.dataset.tlSlot);
+            if (tlPicked[idx]) {
+              tlPicked[idx] = null;
+              ArkCore.sfx.click();
+              renderTl();
+            }
+          });
+        });
+        poolEl.querySelectorAll("[data-tl-chip]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const empty = tlPicked.indexOf(null);
+            if (empty === -1) return;
+            tlPicked[empty] = el.dataset.tlChip;
+            ArkCore.sfx.click();
+            renderTl();
+          });
+        });
+      }
+      renderTl();
+      document.getElementById("btn-reset-4c").addEventListener("click", () => {
+        tlPicked = Array(5).fill(null);
+        renderTl();
+        ArkCore.sfx.click();
+      });
+      document.getElementById("btn-check-4c").addEventListener("click", () => {
+        if (tlPicked.includes(null)) {
+          setFeedback("fb-4c", false, "請先填滿 5 個年代槽位！");
+          return;
+        }
+        if (tlAnswer.every((v, i) => tlPicked[i] === v)) {
+          markSolved("4c", "時間軸鎖定成功！科技演進脈絡完整修復。");
+        } else {
+          recordError();
+          setFeedback("fb-4c", false, "時間順序有誤，請由 1940s 一路排到 2000s。");
+        }
+      });
+
+      // ========== FINAL ==========
+      function showCertificate() {
+        document.getElementById("final-lock-view").style.display = "none";
+        document.getElementById("final-cert-view").style.display = "block";
+        const pl = ArkCore.getPlayer();
+        document.getElementById("cert-player-line").textContent =
+          `特勤員：${pl.classGroup ? pl.classGroup + " ｜ " : ""}${pl.seat ? pl.seat + " 號 ｜ " : ""}${pl.name || "方舟修復特勤員"}`;
+        document.getElementById("cert-verify-code").textContent = state.verifyCode;
+        document.getElementById("cert-time").textContent = ArkCore.formatDuration(state.elapsedSec);
+        document.getElementById("cert-err").textContent = state.errors;
+        document.getElementById("cert-hints").textContent = state.hintsUsed;
+        const stars = (state.errors <= 2 && state.hintsUsed <= 1) ? "★★★" : (state.errors <= 5 ? "★★☆" : "★☆☆");
+        document.getElementById("cert-stars").textContent = stars;
+      }
+
+      document.getElementById("btn-final-unlock").addEventListener("click", () => {
+        const k1 = document.getElementById("final-key-1").value.trim().toUpperCase();
+        const k2 = document.getElementById("final-key-2").value.trim().toUpperCase();
+        if (k1 === "DA7A" && k2 === "53F0") {
+          state.completed = true;
+          const pl = ArkCore.getPlayer();
+          state.verifyCode = ArkCore.makeVerifyCode(LEVEL_CODE, pl.name, state.elapsedSec, state.errors, state.hintsUsed);
+          persist();
+          updateProgressUI();
+          showCertificate();
+          ArkCore.sfx.victory();
+          ArkCore.launchConfetti();
+          ArkCore.speak("恭喜特勤員！數位方舟第一磁區，數位科技基本概念修復完畢！", true);
+        } else {
+          recordError();
+          setFeedback("fb-final", false, "金鑰驗證失敗！請確認 4 枚碎片組合（DA7A?）與 NODE 03 中「台」的 Unicode 16 進位值。");
+        }
+      });
+
+      document.getElementById("btn-copy-cert").addEventListener("click", () => {
+        const pl = ArkCore.getPlayer();
+        const report = [
+          "【零一檔案：數位方舟修復計畫 - Sector 01 通關回報】",
+          `班級/組別：${pl.classGroup || "未填寫"}　座號：${pl.seat || "未填寫"}　姓名：${pl.name || "未填寫"}`,
+          `通關驗證碼：${state.verifyCode}`,
+          `修復耗時：${ArkCore.formatDuration(state.elapsedSec)} ｜ 錯誤次數：${state.errors} ｜ 提示使用：${state.hintsUsed}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(report).then(() => {
+            ArkCore.sfx.ok();
+            ArkCore.showToast("已複製通關報告！可貼上交給老師。");
+          }).catch(() => window.prompt("請手動複製以下文字：", report));
+        } else {
+          window.prompt("請手動複製以下文字：", report);
+        }
+      });
+
+      document.getElementById("btn-replay-ch01").addEventListener("click", () => {
+        if (window.confirm("確定要清空 Sector 01 的進度並重新遊玩嗎？")) {
+          ArkCore.clearLevelState(LEVEL_ID);
+          window.location.reload();
+        }
+      });
+
+      // 初始化畫面
+      setBanner();
+      updateProgressUI();
+      if (state.completed && state.verifyCode) {
+        showCertificate();
+      }
+      persist();
+    })();
+  </script>
+</body>
+</html>

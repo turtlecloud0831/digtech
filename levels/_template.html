@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sector XX：單元名稱｜零一檔案實境解謎</title>
+  <link rel="stylesheet" href="../css/ark-theme.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="ark-topbar">
+    <div class="ark-brand">
+      <a href="../index.html" class="btn btn-sm" style="text-decoration:none;">← 總控台</a>
+      <div class="ark-brand-badge">XX</div>
+      <div>
+        <span>Sector XX：單元名稱</span>
+        <span class="ark-brand-sub" id="agent-banner">特勤員：未登錄 ｜ 錯誤 0 ｜ 提示 0</span>
+      </div>
+    </div>
+    <div class="ark-controls">
+      <span class="badge badge-cyan mono" id="timer-display">00:00</span>
+      <button id="btn-toggle-sound" class="btn btn-sm btn-toggle" type="button">音效：開</button>
+      <button id="btn-toggle-voice" class="btn btn-sm btn-toggle" type="button">語音旁白：關</button>
+    </div>
+  </header>
+
+  <main class="ark-container">
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">SECTOR XX · TEMPLATE</div>
+          <h1 class="panel-title">複製此檔並命名為 ch02.html ～ ch14.html 即可擴充！</h1>
+        </div>
+      </div>
+      <div class="story-log">
+        <div class="story-log-speaker">[擴充指南]</div>
+        1) 修改本檔 <code>LEVEL_ID = 2</code>、<code>LEVEL_CODE = "CH02"</code>。<br />
+        2) 在 <code>js/levels-config.js</code> 將對應關卡的 <code>unlocked</code> 改為 <code>true</code> 並填入單元標題與小節。<br />
+        3) <code>git push</code> 至 GitHub，Vercel 就會自動發布新關卡，且所有跨關進度都會自動保存在 <code>localStorage</code>！
+      </div>
+    </section>
+  </main>
+
+  <div id="ark-toast" class="toast"></div>
+  <script src="../js/levels-config.js"></script>
+  <script src="../js/ark-core.js"></script>
+  <script>
+    (function () {
+      const LEVEL_ID = 2;
+      const LEVEL_CODE = "CH02";
+      ArkCore.bindGlobalToggles();
+      // 呼叫 ArkCore.saveLevelState(LEVEL_ID, { completed: true, elapsedSec: 120, errors: 0, hintsUsed: 0, verifyCode: ArkCore.makeVerifyCode(LEVEL_CODE, "NAME", 120, 0, 0) });
+    })();
+  </script>
+</body>
+</html>
